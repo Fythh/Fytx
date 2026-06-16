@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FythhX Tools Downloader</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#003640",
+                      "primary-container": "#b76dff",
+                      "on-primary": "#490080",
+                      "background": "#131313",
+                      "secondary": "#4cd7f6",
+                      "on-primary-container": "#400071",
+                      "tertiary-fixed-dim": "#ffb2b7",
+                      "on-surface": "#ffffff",
+                      "outline-variant": "#9ca3af",
+                      "secondary-container": "#03b5d3",
+                      "inverse-surface": "#e5e2e1",
+                      "on-error": "#690005",
+                      "surface-dim": "#131313",
+                      "surface-container-low": "#1c1b1b",
+                      "on-tertiary-container": "#5b0017",
+                      "inverse-on-surface": "#313030",
+                      "on-secondary-fixed-variant": "#004e5c",
+                      "on-tertiary-fixed": "#40000d",
+                      "primary-fixed": "#f0dbff",
+                      "outline": "#988d9f",
+                      "primary-fixed-dim": "#ddb7ff",
+                      "surface-tint": "#ddb7ff",
+                      "surface": "#131313",
+                      "on-primary-fixed": "#2c0051",
+                      "tertiary": "#ffb2b7",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffdadb",
+                      "on-background": "#e5e2e1",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#00424e",
+                      "tertiary-container": "#ff516a",
+                      "surface-container-highest": "#353534",
+                      "on-surface-variant": "#cfc2d6",
+                      "secondary-fixed-dim": "#4cd7f6",
+                      "surface-bright": "#3a3939",
+                      "on-primary-fixed-variant": "#6900b3",
+                      "primary": "#ddb7ff",
+                      "surface-container": "#201f1f",
+                      "error": "#ffb4ab",
+                      "on-tertiary": "#67001b",
+                      "inverse-primary": "#842bd2",
+                      "surface-container-high": "#2a2a2a",
+                      "on-secondary-fixed": "#001f26",
+                      "on-tertiary-fixed-variant": "#92002a",
+                      "surface-variant": "#353534",
+                      "surface-container-lowest": "#0e0e0e",
+                      "secondary-fixed": "#acedff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "gutter": "24px",
+                      "stack-sm": "8px",
+                      "unit": "4px",
+                      "stack-md": "16px",
+                      "margin-page": "40px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "h1": ["Space Grotesk"],
+                      "h2": ["Space Grotesk"],
+                      "body-md": ["Inter"],
+                      "button": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-caps": ["Inter"]
+              },
+              "fontSize": {
+                      "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "h2": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "button": ["15px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="text-on-surface font-body-md overflow-x-hidden">
+    <!-- Aurora Background Video -->
+    <video autoplay loop muted playsinline class="aurora-bg">
+        <source src="aurora-bg.mp4" type="video/mp4">
+    </video>
+
+    <!-- Overlay to ensure text readability -->
+    <div class="fixed inset-0 bg-black/30 z-[-1] pointer-events-none"></div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="fixed top-24 right-6 z-50 flex flex-col gap-3">
+        <!-- Messages will be injected here -->
+    </div>
+
+    <!-- Top Navigation Anchor -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-slate-950/60 backdrop-blur-[20px] border-b border-white/10">
+        <div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+            <div class="text-xl font-black tracking-tighter text-purple-500 dark:text-purple-400 drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] font-['Space_Grotesk']">
+                FythhX2D
+            </div>
+            <div class="flex items-center gap-4 text-slate-400">
+                <button id="authorInfoBtn" class="flex items-center gap-2 hover:text-purple-400 cursor-pointer transition-colors outline-none group" title="Informasi Author & Lisensi">
+                    <span class="font-['Space_Grotesk'] text-sm font-medium tracking-wide">Baca Ini Dulu!</span>
+                    <span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">info</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24 px-gutter container mx-auto max-w-container-max relative z-10">
+        
+        <!-- Hero Section -->
+        <section class="flex flex-col items-center text-center mb-16">
+            <h1 class="font-h1 text-h1 text-primary mb-stack-sm drop-shadow-sm">| FythhX Tools Downloader |</h1>
+            <br>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-stack-lg">
+                High-performance extraction. Zero ads. Built for creators, simple for everyone.
+            </p>
+            
+            <div class="w-full max-w-3xl glass-panel rounded-xl p-stack-sm flex flex-col md:flex-row gap-stack-sm items-stretch">
+                <div class="relative flex-grow group">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">link</span>
+                    <input id="urlInput" class="w-full bg-surface-container-low border-transparent focus:border-primary-container focus:ring-1 focus:ring-primary-container rounded-lg py-4 pl-12 pr-4 text-on-surface font-body-md transition-all outline-none" placeholder="Paste Link YouTube, Instagram, TikTok disini..." type="url">
+                </div>
+                <button id="fetchBtn" class="bg-primary text-on-primary font-button text-button px-stack-lg py-4 rounded-lg flex items-center justify-center gap-2 glow-hover transition-all active:scale-95 whitespace-nowrap">
+                    <span class="material-symbols-outlined">search</span>
+                    Search Metadata
+                </button>
+            </div>
+            
+            <!-- Loading State for Fetch -->
+            <div id="loadingFetch" class="hidden flex-col items-center justify-center mt-6">
+                <div class="spinner border-primary border-t-transparent"></div>
+                <p class="text-on-surface-variant mt-2">Mengambil data...</p>
+            </div>
+        </section>
+
+        <!-- Main Content Area: Bento Grid Layout (Hidden by default) -->
+        <div id="metadataSection" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter transition-all duration-500 opacity-0 transform translate-y-4">
+            
+            <!-- Metadata Card (Left Column) -->
+            <div class="lg:col-span-8 flex flex-col gap-gutter">
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/3 relative aspect-video md:aspect-auto overflow-hidden bg-black flex items-center justify-center">
+                        <img id="thumbnail" class="w-full h-full object-cover" src="" alt="Video thumbnail" style="display: none;"/>
+                        <!-- Fallback icon if no thumbnail -->
+                        <span id="thumbnailFallback" class="material-symbols-outlined text-6xl text-outline-variant absolute">movie</span>
+                    </div>
+                    <div class="p-stack-lg md:w-2/3 flex flex-col justify-center">
+                        <div>
+                            <div class="flex items-center gap-stack-sm mb-stack-sm">
+                                <span class="bg-primary/10 text-primary-fixed-dim text-label-caps p-1 rounded border border-primary/20 uppercase">Media</span>
+                                <span class="text-on-surface-variant font-label-caps opacity-60">• Extracted</span>
+                            </div>
+                            <h2 id="videoTitle" class="font-h2 text-h2 text-white mb-2 leading-tight text-xl md:text-2xl line-clamp-2">-</h2>
+                            <p id="videoUploader" class="text-white/80 font-body-md mb-2">-</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-stack-md pt-4 border-t border-white/10 mt-6">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-tighter text-outline-variant font-bold mb-1">Duration</p>
+                                <p id="videoDuration" class="text-on-surface font-medium">-</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-tighter text-outline-variant font-bold mb-1">Filesize</p>
+                                <p id="videoFilesize" class="text-on-surface font-medium">-</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-tighter text-outline-variant font-bold mb-1">Status</p>
+                                <p id="metadataStatus" class="text-secondary flex items-center gap-1">
+                                    <span id="metadataStatusDot" class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span> <span id="metadataStatusText">Ready</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Process / Queue -->
+                <div id="downloadProgress" class="glass-panel rounded-xl p-stack-lg relative overflow-hidden hidden transition-all duration-300">
+                    <div class="flex justify-between items-center mb-stack-md">
+                        <h3 class="text-on-surface font-h2 text-[20px] flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">cloud_download</span>
+                            <span id="progressStatus">Processing Queue</span>
+                        </h3>
+                        <span id="progressPercent" class="text-primary font-label-caps">0%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mb-stack-sm">
+                        <div id="progressFill" class="h-full bg-gradient-to-r from-primary via-secondary to-primary-container w-[0%] relative transition-all duration-300">
+                            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full blur-md opacity-80"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-label-caps text-on-surface-variant">
+                        <span id="progressSpeed">Speed: -</span>
+                        <span id="progressEta">Time Remaining: -</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls (Right Column) -->
+            <aside class="lg:col-span-4 flex flex-col gap-gutter">
+                <div class="glass-panel rounded-xl p-stack-lg flex-grow">
+                    <h3 class="text-on-surface font-h2 text-[18px] mb-stack-md flex items-center gap-2">
+                        <span class="material-symbols-outlined text-secondary">tune</span>
+                        Output Settings
+                    </h3>
+                    
+                    <div class="space-y-stack-md">
+                        <div>
+                            <label class="block text-label-caps text-outline-variant mb-2 uppercase">Media Format</label>
+                            <div class="relative" id="customFormatDropdown">
+                                <button type="button" id="formatSelectBtn" class="w-full bg-surface-container-low border border-white/10 text-on-surface rounded-lg py-3 px-4 hover:border-secondary transition-all cursor-pointer outline-none flex justify-between items-center glass-panel">
+                                    <span id="formatSelectLabel">-- Pilih Format --</span>
+                                    <span class="material-symbols-outlined text-outline-variant pointer-events-none transition-transform duration-200" id="formatSelectIcon">expand_more</span>
+                                </button>
+                                <div id="formatDropdownMenu" class="absolute z-50 w-full mt-2 bg-[#131313]/95 backdrop-blur-xl border border-white/10 rounded-lg shadow-2xl custom-select-menu closed flex flex-col overflow-hidden">
+                                    <button type="button" class="format-option w-full text-left px-4 py-3 text-white hover:bg-secondary/20 hover:text-secondary transition-colors" data-value="">-- Pilih Format --</button>
+                                    <button type="button" class="format-option w-full text-left px-4 py-3 text-white hover:bg-secondary/20 hover:text-secondary transition-colors" data-value="mp4">MP4 (Video)</button>
+                                    <button type="button" class="format-option w-full text-left px-4 py-3 text-white hover:bg-secondary/20 hover:text-secondary transition-colors" data-value="mp3">MP3 (Audio)</button>
+                                </div>
+                                <input type="hidden" id="formatSelect" value="">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-label-caps text-outline-variant mb-2 uppercase">Resolution / Quality</label>
+                            <!-- Dynamic quality buttons will be injected here -->
+                            <div id="qualityContainer" class="grid grid-cols-2 gap-2">
+                                <div class="col-span-2 text-center py-4 text-outline-variant text-sm border border-dashed border-white/10 rounded-lg">
+                                    Pilih format terlebih dahulu
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-stack-md">
+                            <button id="downloadBtn" disabled class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-button text-[18px] py-4 rounded-xl flex items-center justify-center gap-3 glow-hover transition-all active:scale-[0.98] shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:active:scale-100 mb-3">
+                                <span class="material-symbols-outlined font-bold">download</span>
+                                Start Download
+                            </button>
+
+                            <button id="cancelBtn" class="hidden w-full bg-surface-container-low border border-error/50 text-error font-button text-[16px] py-3 rounded-xl flex items-center justify-center gap-3 glow-hover-red transition-all active:scale-[0.98]">
+                                <span class="material-symbols-outlined">cancel</span>
+                                Cancel Download
+                            </button>
+                            
+                            <p class="text-center text-[11px] text-outline-variant mt-4 leading-relaxed">
+                                Downloaded content is saved to the local /downloads folder.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-8 pt-10 pb-12 border-t border-white/10 glass-panel relative z-10 w-full shadow-[0_-10px_30px_rgba(0,0,0,0.2)] bg-black/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand Column -->
+                <div class="space-y-3">
+                    <h3 class="text-lg text-white font-bold tracking-wide font-['Space_Grotesk']">Fythh<span class="text-primary">.</span></h3>
+                    <p class="text-xs text-white/60 font-light leading-relaxed max-w-xs">
+                        Tools Editing For Content Creator Clipper Enthusiast.
+                    </p>
+                </div>
+                
+                <!-- Social Links Column -->
+                <div>
+                    <h4 class="text-sm text-white/80 font-medium mb-3">Social Media</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="https://www.youtube.com/@FythhXMann" target="_blank" 
+                               class="text-xs text-white/60 hover:text-primary transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                YouTube
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/mansl.sw" target="_blank"
+                               class="text-xs text-white/60 hover:text-primary transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/></svg>
+                                Instagram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=61588510407277" target="_blank"
+                               class="text-xs text-white/60 hover:text-primary transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                Facebook
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Column -->
+                <div>
+                    <h4 class="text-sm text-white/80 font-medium mb-3">Contact</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="mailto:ythhx@gmail.com" 
+                               class="text-xs text-white/60 hover:text-primary transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                fythhx@gmail.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://saweria.co/fythhx" target="_blank"
+                               class="text-xs text-white/60 hover:text-primary transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Saweria (Donasi)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Copyright Column -->
+                <div class="md:text-right">
+                    <h4 class="text-sm text-white/80 font-medium mb-3">Legal</h4>
+                    <p class="text-xs text-white/60 font-light">
+                        © 2026 Fythh.<br>All rights reserved.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="mt-8 pt-6 text-center border-t border-white/5">
+                <p class="text-[10px] text-white/50 font-light tracking-wider uppercase">
+                    Made with <span class="text-red-400">❤️</span> for everyday use and creators
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Template for Toasts -->
+    <template id="toastTemplate">
+        <div class="toast-item glass-panel bg-surface-container-high/90 border-l-4 p-4 rounded shadow-lg flex items-start gap-3 min-w-[300px] toast-enter">
+            <span class="material-symbols-outlined toast-icon mt-0.5"></span>
+            <div class="flex-grow">
+                <h4 class="toast-title font-bold text-sm mb-1"></h4>
+                <p class="toast-message text-xs opacity-80"></p>
+            </div>
+            <button class="toast-close text-outline-variant hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+    </template>
+
+    <!-- Author Information Modal -->
+    <div id="authorModal" class="fixed inset-0 z-[60] flex items-center justify-center opacity-0 invisible transition-all duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="authorModalOverlay"></div>
+        <div class="glass-panel relative z-10 w-full max-w-sm p-8 rounded-2xl transform scale-95 transition-all duration-300 mx-4" id="authorModalContent">
+            <button id="closeAuthorModalIcon" class="absolute top-4 right-4 text-white/50 hover:text-white transition-colors outline-none">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="text-center">
+                <div class="w-20 h-20 mx-auto bg-gradient-to-tr from-primary to-secondary rounded-full flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+                    <span class="material-symbols-outlined text-4xl text-white">code</span>
+                </div>
+                <h3 class="text-2xl font-bold font-['Space_Grotesk'] text-white mb-1">Salman Mufid</h3>
+                <p class="text-primary font-medium text-sm mb-4">Author & Developer</p>
+                <div class="text-white/70 text-sm leading-relaxed mb-6 text-left">
+                    <p class="mb-3">FythhX Tools adalah solusi praktis untuk content creator dan pengguna harian yang ingin mengelola media dengan cepat, aman, dan hemat kuota.</p>
+                    <p>Mengusung teknologi modern dengan UI yang simpel dan kualitas terbaik, memberikan pengalaman yang ringan, efisien, dan nyaman digunakan.</p>
+                </div>
+
+                <!-- Copyright Warning -->
+                <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-3 mb-6 text-left flex items-start gap-3">
+                    <span class="material-symbols-outlined text-red-400 text-xl shrink-0 mt-0.5">gavel</span>
+                    <div>
+                        <h4 class="text-red-400 font-bold text-[11px] uppercase tracking-wider mb-1">PERINGATAN HAK CIPTA</h4>
+                        <p class="text-white/60 text-[11px] leading-relaxed">
+                            Software ini dilindungi oleh Hak Cipta. Tindakan tegas secara hukum akan diberlakukan terhadap segala bentuk memperjualbelikan (resell), membajak, atau mendistribusikan ulang produk ini tanpa izin.
+                        </p>
+                    </div>
+                </div>
+                <button id="closeAuthorModalBtn" class="w-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary text-white py-3 rounded-xl transition-all outline-none font-medium">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

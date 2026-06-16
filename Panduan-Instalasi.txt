@@ -1,0 +1,122 @@
+FYTHHX TOOLS DOWNLOADER
+Panduan Instalasi & Penggunaan
+
+Aplikasi ini digunakan untuk mendownload video dan audio dengan mudah hanya dengan 1 kali klik.
+
+Semua kebutuhan seperti Node.js, FFmpeg, dan yt-dlp akan otomatis di-install oleh sistem.
+
+Anda tidak perlu install apa pun secara manual.
+
+---
+
+* Windows 10 / 11
+* Koneksi internet (untuk setup pertama kali)
+
+---
+
+1. Extract File ZIP
+
+* Klik kanan file .zip
+* Pilih "Extract Here" atau "Extract to Folder"
+
+2. Masuk ke Folder
+
+* Buka folder hasil extract
+
+3. Jalankan Aplikasi
+
+* Double klik: START.bat
+
+---
+
+Saat pertama kali dijalankan, sistem akan:
+
+* Mengecek Node.js
+* Mengecek yt-dlp
+* Mengecek FFmpeg
+
+Jika belum ada, sistem akan otomatis download dan install semuanya.
+
+Tunggu sampai proses selesai (sekitar 1–3 menit tergantung internet).
+
+---
+
+Setelah setup selesai:
+
+* Aplikasi akan otomatis berjalan
+* Browser akan terbuka otomatis
+
+Jika tidak terbuka, akses manual di:
+[http://localhost:3000](http://localhost:3000)
+
+---
+
+Semua file hasil download akan masuk ke:
+
+👉 Folder "/downloads" di dalam direktori aplikasi
+
+Setiap kali download selesai:
+
+* Folder hasil download akan otomatis terbuka
+* File yang sudah di-download langsung bisa dilihat
+
+Jadi Anda tidak perlu mencari file secara manual.
+
+---
+
+* Tekan CTRL + C di jendela CMD
+  ATAU
+* Tutup jendela CMD
+
+---
+
+1. Gagal Download Dependency
+   Penyebab:
+
+* Internet tidak stabil
+* Antivirus memblokir
+
+Solusi:
+
+* Cek koneksi internet
+* Matikan sementara antivirus
+* Jalankan ulang START.bat
+
+---
+
+2. Aplikasi Tidak Bisa Dibuka
+   Solusi:
+
+* Pastikan START.bat dijalankan
+* Pastikan tidak ada aplikasi lain menggunakan port 3000
+
+---
+
+* Setup hanya dilakukan sekali
+* Setelah itu aplikasi bisa langsung digunakan
+* Tidak perlu install software tambahan
+
+---
+
+FythhX Tools
+by Salman Mufid
+
+---
+
+⚠️ PENTING ⚠️
+
+Dengan menggunakan aplikasi web ini, Anda dianggap telah membaca dan menyetujui ketentuan berikut:
+
+* Dilarang menyebarkan ulang file aplikasi tanpa izin
+* Dilarang memperjualbelikan ulang tanpa lisensi resmi
+* Dilarang memodifikasi dan mengklaim sebagai milik pribadi
+
+Pelanggaran terhadap ketentuan ini dapat dikenakan tindakan sesuai hukum yang berlaku.
+
+---
+
+© 2026 FyhhX. All rights reserved.
+
+Dilarang menyalin, mendistribusikan, atau menjual ulang aplikasi ini tanpa izin dari developer.
+
+Penggunaan hanya untuk kebutuhan pribadi atau sesuai lisensi yang diberikan.
